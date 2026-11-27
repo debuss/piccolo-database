@@ -145,6 +145,9 @@ $builder->inflect(SqlConnection::class, static fn (SqlConnection $connection) =>
 ));
 ```
 
+`bin/console container:check` resolves every service, so it opens a connection with `SqlConnection`: where the database
+is not reachable (e.g. in the CI), leave it out with `bin/console container:check -x 'StoredProcedures\SqlConnection'`.
+
 ## Worker mode
 
 The `ManagedConnection` is a singleton, made for the FrankenPHP workers as for the classic PHP requests:
