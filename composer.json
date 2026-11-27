@@ -1,0 +1,71 @@
+{
+  "name": "debuss-a/piccolo-database",
+  "type": "library",
+  "description": "Database access through stored procedures only for Piccolo: a class per procedure, typed for the IDE and PHPStan, run by a connection made for long-running PHP workers.",
+  "license": "MIT",
+  "keywords": [
+    "piccolo",
+    "database",
+    "stored procedure",
+    "pdo",
+    "mysql",
+    "postgresql",
+    "sql server",
+    "worker",
+    "frankenphp"
+  ],
+  "authors": [
+    {
+      "name": "Alexandre Debusschère",
+      "email": "alexandre.debusschere@hey.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Piccolo\\Database\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": "^8.4",
+    "ext-pdo": "*",
+    "borschphp/config": "^1.4",
+    "debuss-a/piccolo-container": "^0.2.1",
+    "debuss-a/stored-procedures": "^0.5",
+    "psr/container": "^2.0",
+    "psr/log": "^3.0"
+  },
+  "require-dev": {
+    "mockery/mockery": "^1.6",
+    "pestphp/pest": "^5.1",
+    "phpstan/phpstan": "^2.1"
+  },
+  "suggest": {
+    "ext-pdo_mysql": "To call MySQL stored procedures",
+    "ext-pdo_pgsql": "To call PostgreSQL functions and procedures",
+    "ext-pdo_sqlsrv": "To call SQL Server stored procedures"
+  },
+  "scripts": {
+    "test": [
+      "./vendor/bin/pest"
+    ],
+    "analyse": [
+      "./vendor/bin/phpstan analyse --no-progress"
+    ]
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-master": "0.1.x-dev"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    },
+    "sort-packages": true
+  }
+}

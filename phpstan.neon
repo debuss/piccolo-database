@@ -1,0 +1,11 @@
+parameters:
+    level: max
+    paths:
+        - src
+        - tests/Types
+    scanFiles:
+        # The classes of the tests, in a single file
+        - tests/Fixtures/Procedures.php
+    stubFiles:
+        # PSR-11 typed as the container of Piccolo: get(Foo::class) is a Foo
+        - stubs/ContainerInterface.stub
